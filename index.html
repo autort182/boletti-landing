@@ -314,8 +314,113 @@ nav {
 
 .btn-ghost:hover { background: rgba(10, 14, 26, 0.08); }
 
+/* Personal account chip in nav */
+.nav-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(245, 247, 250, 0.7));
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.nav-account:hover {
+  background: linear-gradient(135deg, #fff, rgba(245, 247, 250, 0.9));
+  border-color: var(--brand);
+  box-shadow: 0 4px 12px rgba(0, 210, 122, 0.12);
+  transform: translateY(-1px);
+}
+
+.nav-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b8cff, #7c5bff);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(91, 140, 255, 0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+  position: relative;
+}
+
+.nav-avatar::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  background: var(--brand);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.nav-account-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 2px;
+}
+
+.nav-account-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.nav-account-sub {
+  font-size: 10px;
+  color: var(--ink-mute);
+  font-family: 'Geist Mono', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Contact button — branded, with phone icon */
+.btn-contact {
+  background: var(--brand);
+  color: white;
+  font-weight: 600;
+  padding: 10px 18px 10px 14px;
+  box-shadow: 0 4px 14px var(--brand-glow), inset 0 1px 0 rgba(255,255,255,0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-contact:hover {
+  background: var(--brand-deep);
+  box-shadow: 0 6px 20px var(--brand-glow), inset 0 1px 0 rgba(255,255,255,0.25);
+  transform: translateY(-1px);
+}
+
+.btn-contact svg {
+  animation: phone-wiggle 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes phone-wiggle {
+  0%, 88%, 100% { transform: rotate(0); }
+  90% { transform: rotate(-12deg); }
+  92% { transform: rotate(10deg); }
+  94% { transform: rotate(-8deg); }
+  96% { transform: rotate(6deg); }
+  98% { transform: rotate(-3deg); }
+}
+
 @media (max-width: 720px) {
-  .nav-links a:not(.btn) { display: none; }
+  .nav-links a:not(.btn):not(.nav-account) { display: none; }
+  .nav-account-text { display: none; }
+  .nav-account { padding: 4px; }
 }
 
 .hero {
@@ -1898,8 +2003,19 @@ footer {
       <a href="#features">Funciones</a>
       <a href="#precio">Precio</a>
       <a href="#faq">FAQ</a>
-      <a href="https://amparotort.vercel.app" target="_blank" rel="noopener">Accede a tu cuenta</a>
-      <a href="https://wa.me/56987661898" class="btn">Empezar →</a>
+      <a href="https://amparotort.vercel.app" target="_blank" rel="noopener" class="nav-account">
+        <span class="nav-avatar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span class="nav-account-text">
+          <span class="nav-account-label">Mi cuenta</span>
+          <span class="nav-account-sub">Acceder</span>
+        </span>
+      </a>
+      <a href="https://wa.me/56987661898" class="btn btn-contact">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Contactar
+      </a>
     </div>
   </div>
 </nav>
